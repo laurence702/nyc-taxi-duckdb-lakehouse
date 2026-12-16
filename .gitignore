@@ -13,3 +13,8 @@ logs/
 .user.yml
 
 
+# Local dbt profile (copy of profiles.yml.example) and agent notes
+profiles.yml
+*CENTRAL_MEMORY*
+*HANDOFF*
+graphify-out/
