@@ -86,12 +86,13 @@ vacuous.
 
 `lakehouse/runner.py` is a zero-dependency stand-in for dbt that reads `{{ ref('model') }}` and `{{ source('raw', 'trips') }}`, resolves the dependency DAG, materialises models, and runs tests.
 
-For full dbt workflows, the project includes `dbt_project.yml`, `profiles.yml`, and `schema.yml` configurations powered by `dbt-duckdb`:
+For full dbt workflows, the project includes `dbt_project.yml`, `profiles.yml.example`, and `schema.yml` configurations powered by `dbt-duckdb`. `make dbt-build` copies `profiles.yml.example` to a local `profiles.yml` (ignored by git) on first run:
 
 ```bash
 # Build all models and execute singular and schema tests:
 make dbt-build
 # or directly:
+cp -n profiles.yml.example profiles.yml
 .venv/bin/dbt build --profiles-dir .
 ```
 

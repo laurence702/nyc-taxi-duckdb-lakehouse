@@ -1,4 +1,4 @@
-.PHONY: test ingest build check all
+.PHONY: test ingest build check all dbt-build dbt-test
 
 # Unit tests run on a 10-row fixture and need no downloaded data.
 test:
@@ -16,11 +16,15 @@ build:
 check:
 	python3 -m lakehouse.runner test
 
-# dbt workflow using local duckdb profile
-dbt-build:
+# Local dbt profile, created from the tracked example when missing.
+profiles.yml:
+	cp profiles.yml.example $@
+
+# dbt workflow using the local DuckDB profile.
+dbt-build: profiles.yml
 	.venv/bin/dbt build --profiles-dir .
 
-dbt-test:
+dbt-test: profiles.yml
 	.venv/bin/dbt test --profiles-dir .
 
 all: ingest build check
